@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Terremotos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <img src="assets/earth.jpg" style="width:100%;border-radius:12px;">
+
+  <ion-button expand="block" (click)="loadLastEarthquake()">
+    Cargar último terremoto
+  </ion-button>
+
+  <ion-card *ngIf="quake as q">
+    <ion-card-header>
+      <ion-card-title>{{ q.properties.place }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Magnitud: {{ q.properties.mag }}<br>
+      Fecha: {{ q.properties.time | date:'medium' }}
+    </ion-card-content>
+  </ion-card>
+</ion-content>

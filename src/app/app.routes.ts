@@ -1,13 +1,19 @@
 import { Routes } from '@angular/router';
+import { EarthPage } from './pages/earth/earth.page';
+import { RenderPage } from './pages/render/render.page';
 
 export const routes: Routes = [
   {
-    path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
+    path: '',
+    redirectTo: 'earth',
+    pathMatch: 'full'
   },
   {
-    path: '',
-    redirectTo: 'home',
-    pathMatch: 'full',
+    path: 'earth',
+    component: EarthPage
   },
+  {
+    path: 'render',
+    component: RenderPage
+  }
 ];

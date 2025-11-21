@@ -1,0 +1,25 @@
+
+<!-- Este ejercicio no funciona correctamente ya que mi API no funciona :( -->
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>API Render</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <img src="assets/custom.jpg" style="width:100%;border-radius:12px;">
+
+  <ion-button expand="block" (click)="loadData()">
+    Cargar datos de la API
+  </ion-button>
+
+  <ion-card *ngFor="let u of usuarios">
+    <ion-card-header>
+      <ion-card-title>{{ u.nombre }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Email: {{ u.email }}
+    </ion-card-content>
+  </ion-card>
+</ion-content>
